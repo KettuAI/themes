@@ -42,17 +42,17 @@ Color themes for [Kettu](https://github.com/KettuAI/Kettu). Kettu lists every th
 
 ## Themes
 
-| Theme                                  | Variants        | Author                                                           | License |
-| :------------------------------------- | :-------------- | :--------------------------------------------------------------- | :------ |
-| [Catppuccin](themes/catppuccin.json)   | Latte and Mocha | [Catppuccin](https://github.com/catppuccin/catppuccin)           | MIT     |
-| [Gruvbox](themes/gruvbox.json)         | Light and dark  | [Pavel Pertsev](https://github.com/morhetz/gruvbox)              | MIT     |
-| [Nord](themes/nord.json)               | Light and dark  | [Arctic Ice Studio](https://github.com/nordtheme/nord)           | MIT     |
-| [Paper](themes/paper.json)             | Light and dark  | [Kettu](https://github.com/KettuAI/Kettu)                        | MIT     |
-| [Rosé Pine](themes/rose-pine.json)     | Dawn and Main   | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)        | MIT     |
-| [Solarized](themes/solarized.json)     | Light and dark  | [Ethan Schoonover](https://github.com/altercation/solarized)     | MIT     |
-| [Tokyo Night](themes/tokyo-night.json) | Light and Night | [enkia](https://github.com/tokyo-night/tokyo-night-vscode-theme) | MIT     |
+| Theme                                  | Variants        | Options                                           | Author                                                           | License |
+| :------------------------------------- | :-------------- | :------------------------------------------------ | :--------------------------------------------------------------- | :------ |
+| [Catppuccin](themes/catppuccin.json)   | Latte and Mocha | Dark flavor (Mocha / Macchiato / Frappé), Accent  | [Catppuccin](https://github.com/catppuccin/catppuccin)           | MIT     |
+| [Gruvbox](themes/gruvbox.json)         | Light and dark  | Contrast (Soft / Medium / Hard), Accent           | [Pavel Pertsev](https://github.com/morhetz/gruvbox)              | MIT     |
+| [Nord](themes/nord.json)               | Light and dark  | Accent (Frost / Glacier / Aurora / Amber), Deep Polar Night | [Arctic Ice Studio](https://github.com/nordtheme/nord) | MIT     |
+| [Paper](themes/paper.json)             | Light and dark  | Paper tone, Ink accent, Generous line height      | [Kettu](https://github.com/KettuAI/Kettu)                        | MIT     |
+| [Rosé Pine](themes/rose-pine.json)     | Dawn and Main   | Dark variant (Main / Moon), Accent                | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)        | MIT     |
+| [Solarized](themes/solarized.json)     | Light and dark  | Higher text contrast, Accent                      | [Ethan Schoonover](https://github.com/altercation/solarized)     | MIT     |
+| [Tokyo Night](themes/tokyo-night.json) | Light and Night | Dark variant (Night / Storm), Neon accent         | [enkia](https://github.com/tokyo-night/tokyo-night-vscode-theme) | MIT     |
 
-Paper is Kettu's former built-in look: warm paper tones with Source Serif 4 for prose and headings and Inter for the interface. The others each preserve their palette's published colors. Where a token is too faint for text on its own surfaces (under 4.5:1 contrast), the theme uses a lighter or darker shade of the same hue for text. Solarized keeps its original body text tone, so Kettu marks its tile with a contrast warning.
+Paper is Kettu's former built-in look: warm paper tones with Source Serif 4 for prose and headings and Inter for the interface. The others each preserve their palette's published colors. Where a token is too faint for text on its own surfaces (under 4.5:1 contrast), the theme uses a lighter or darker shade of the same hue for text. Solarized keeps its original body text tone by default (so Kettu marks its tile with a contrast warning) and provides a **Higher text contrast** toggle to reach WCAG AA contrast while keeping Solarized hues.
 
 <a id="adding-a-theme"></a>
 
@@ -70,12 +70,22 @@ Every theme must carry a license permitting use and redistribution and credit th
 
 ```json
 {
-  "kettuTheme": 1,
+  "kettuTheme": 2,
   "name": "Nord",
   "author": "Arctic Ice Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "source": "https://github.com/nordtheme/nord",
+  "description": "Arctic, north-bluish color palette with Snow Storm light and Polar Night dark.",
+  "options": [
+    {
+      "id": "deep-night",
+      "type": "toggle",
+      "label": { "en": "Deep Polar Night", "zh-CN": "更深的极夜背景" },
+      "default": false,
+      "whenTrue": { "dark": { "colors": { "bg-app": "#242933" } } }
+    }
+  ],
   "light": {
     "code": "github-light-default",
     "colors": { "bg-app": "#eceff4" }
@@ -84,8 +94,10 @@ Every theme must carry a license permitting use and redistribution and credit th
 }
 ```
 
+- Supports `kettuTheme: 1` (plain colors & fonts) and `kettuTheme: 2` (adds optional `description`, value `tokens`, and declarative `options`).
+- `options` (up to 8 per theme) may declare `choice` (with optional `swatch`), `toggle`, or `range` controls that Kettu renders on the theme's page in **Marketplace › Installed › Themes**.
 - Any color token omitted from a variant falls back to Kettu's default.
-- `fonts` (shared by both variants) may set `ui`, `prose` (agent replies and headings), and `code` to `system`, `inter`, `source-serif-4`, or `jetbrains-mono` (`code` allows `system` or `jetbrains-mono`).
+- `fonts` (shared by both variants) may set `ui`, `prose`, `heading` (format 2), and `code` to `system`, `inter`, `source-serif-4`, or `jetbrains-mono` (`code` allows `system` or `jetbrains-mono`).
 - Colors must use hex, `rgb()`, `hsl()`, `oklch()`, `oklab()`, or `transparent` (no `var()` or named CSS colors).
 - Maximum file size is 256 KB.
 

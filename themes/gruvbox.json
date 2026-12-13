@@ -1,10 +1,317 @@
 {
-  "kettuTheme": 1,
+  "kettuTheme": 2,
   "name": "Gruvbox",
   "author": "Pavel Pertsev (morhetz)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "source": "https://github.com/morhetz/gruvbox",
+  "description": "Retro groove palette with soft, medium, and hard contrast variants.",
+  "options": [
+    {
+      "id": "contrast",
+      "type": "choice",
+      "label": {
+        "en": "Contrast",
+        "zh-CN": "背景对比度"
+      },
+      "description": {
+        "en": "Switch between Gruvbox soft, medium, and hard surface contrast.",
+        "zh-CN": "切换 Gruvbox 官方的柔和、标准与高对比背景层级。"
+      },
+      "default": "medium",
+      "choices": [
+        {
+          "value": "soft",
+          "label": {
+            "en": "Soft",
+            "zh-CN": "柔和"
+          },
+          "swatch": {
+            "light": "#f2e5bc",
+            "dark": "#32302f"
+          },
+          "patch": {
+            "light": {
+              "code": "gruvbox-light-soft",
+              "colors": {
+                "bg-app": "#f2e5bc",
+                "bg-sidebar": "#ebdbb2",
+                "bg-surface": "#f2e5bc",
+                "bg-subtle": "#e2d1a7",
+                "bg-code-inline": "#e2d1a7",
+                "bg-code-block": "#ebdbb2",
+                "bg-hover": "#e2d1a7",
+                "bg-selected": "#d5c4a1",
+                "queue-back": "#ebdbb2",
+                "text-primary": "#3c3836",
+                "text-secondary": "#4c4541",
+                "text-tertiary": "#5c534c",
+                "text-placeholder": "#665c54",
+                "icon-default": "#5c534c",
+                "attention": "#9e3403",
+                "success": "#5b5700",
+                "warning": "#7d4e00",
+                "info": "#065c6c",
+                "link": "#065c6c",
+                "link-hover": "#014a57",
+                "danger-tint": "#eddcb2",
+                "success-tint": "#ebe0b0",
+                "info-tint": "#e4dfb4",
+                "warning-tint": "#eee0b0",
+                "info-tint-hover": "#ddd8ae",
+                "terminal-background": "#ebdbb2"
+              }
+            },
+            "dark": {
+              "code": "gruvbox-dark-soft",
+              "colors": {
+                "bg-app": "#32302f",
+                "bg-sidebar": "#282828",
+                "bg-surface": "#3c3836",
+                "bg-subtle": "#46413e",
+                "bg-code-inline": "#46413e",
+                "bg-code-block": "#2d2c2c",
+                "bg-hover": "#46413e",
+                "bg-selected": "#504945",
+                "queue-back": "#32302f",
+                "text-primary": "#ebdbb2",
+                "text-secondary": "#d5c4a1",
+                "text-tertiary": "#c4b59a",
+                "text-placeholder": "#b8aa91",
+                "icon-default": "#c4b59a",
+                "danger": "#ff927e",
+                "merged": "#f0aec1",
+                "info": "#a3c4ba",
+                "link": "#a3c4ba",
+                "link-hover": "#b5d3ca",
+                "danger-tint": "#453937",
+                "success-tint": "#434136",
+                "info-tint": "#3d3e3c",
+                "warning-tint": "#474137",
+                "info-tint-hover": "#424442",
+                "terminal-background": "#282828"
+              }
+            }
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "en": "Medium",
+            "zh-CN": "标准"
+          },
+          "swatch": {
+            "light": "#fbf1c7",
+            "dark": "#282828"
+          }
+        },
+        {
+          "value": "hard",
+          "label": {
+            "en": "Hard",
+            "zh-CN": "高对比"
+          },
+          "swatch": {
+            "light": "#f9f5d7",
+            "dark": "#1d2021"
+          },
+          "patch": {
+            "light": {
+              "code": "gruvbox-light-hard",
+              "colors": {
+                "bg-app": "#f9f5d7",
+                "bg-sidebar": "#f2e5bc",
+                "bg-surface": "#f9f5d7",
+                "bg-subtle": "#ebdbb2",
+                "bg-code-inline": "#ebdbb2",
+                "bg-code-block": "#f2e5bc",
+                "bg-hover": "#ebdbb2",
+                "bg-selected": "#d5c4a1",
+                "queue-back": "#f2e5bc",
+                "terminal-background": "#f2e5bc"
+              }
+            },
+            "dark": {
+              "code": "gruvbox-dark-hard",
+              "colors": {
+                "bg-app": "#1d2021",
+                "bg-sidebar": "#161819",
+                "bg-surface": "#282828",
+                "bg-subtle": "#32302f",
+                "bg-code-inline": "#32302f",
+                "bg-code-block": "#232526",
+                "bg-hover": "#32302f",
+                "bg-selected": "#3c3836",
+                "queue-back": "#1d2021",
+                "terminal-background": "#161819"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "accent",
+      "type": "choice",
+      "label": {
+        "en": "Accent color",
+        "zh-CN": "强调色"
+      },
+      "description": {
+        "en": "Choose a Gruvbox accent hue for links, focus rings, and active controls.",
+        "zh-CN": "为链接、聚焦边框和激活控件切换 Gruvbox 复古强调色。"
+      },
+      "default": "aqua",
+      "choices": [
+        {
+          "value": "aqua",
+          "label": {
+            "en": "Aqua",
+            "zh-CN": "松青"
+          },
+          "swatch": {
+            "light": "#076678",
+            "dark": "#83a598"
+          }
+        },
+        {
+          "value": "orange",
+          "label": {
+            "en": "Orange",
+            "zh-CN": "焦橙"
+          },
+          "swatch": {
+            "light": "#af3a03",
+            "dark": "#fe8019"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#a33603",
+                "link": "#a33603",
+                "link-hover": "#852c02",
+                "info-tint": "#f5e6bd",
+                "info-tint-hover": "#eedcb0",
+                "focus": "rgb(175 58 3 / 55%)",
+                "edit-ring": "#af3a03",
+                "edit-selection": "#e8c49e",
+                "heat-hue": "#d65d0e",
+                "control-on": "#a33603",
+                "switch-on": "#be4c07",
+                "send": "#b84307"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#ff973d",
+                "link": "#ff973d",
+                "link-hover": "#ffb066",
+                "info-tint": "#3c322c",
+                "info-tint-hover": "#433730",
+                "focus": "rgb(254 128 25 / 60%)",
+                "edit-ring": "#fe8019",
+                "edit-selection": "#6e4b30",
+                "heat-hue": "#fe8019",
+                "control-on": "#fe8019",
+                "switch-on": "#e66f12",
+                "send": "#e16b14"
+              }
+            }
+          }
+        },
+        {
+          "value": "yellow",
+          "label": {
+            "en": "Yellow",
+            "zh-CN": "琥珀黄"
+          },
+          "swatch": {
+            "light": "#8f5a00",
+            "dark": "#fabd2f"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#784b00",
+                "link": "#784b00",
+                "link-hover": "#613c00",
+                "info-tint": "#f6eabc",
+                "info-tint-hover": "#efe0af",
+                "focus": "rgb(181 118 20 / 60%)",
+                "edit-ring": "#b57614",
+                "edit-selection": "#ead49d",
+                "heat-hue": "#d79921",
+                "control-on": "#825200",
+                "switch-on": "#9e660c",
+                "send": "#996306"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#fabd2f",
+                "link": "#fabd2f",
+                "link-hover": "#fcd066",
+                "info-tint": "#3e382e",
+                "info-tint-hover": "#484134",
+                "focus": "rgb(250 189 47 / 60%)",
+                "edit-ring": "#fabd2f",
+                "edit-selection": "#6a5934",
+                "heat-hue": "#fabd2f",
+                "control-on": "#e8ad25",
+                "switch-on": "#d49918",
+                "send": "#b68413"
+              }
+            }
+          }
+        },
+        {
+          "value": "green",
+          "label": {
+            "en": "Green",
+            "zh-CN": "橄榄绿"
+          },
+          "swatch": {
+            "light": "#6d6801",
+            "dark": "#b8bb26"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#615d00",
+                "link": "#615d00",
+                "link-hover": "#4d4a00",
+                "info-tint": "#f1e9bc",
+                "info-tint-hover": "#e9e0af",
+                "focus": "rgb(121 116 14 / 60%)",
+                "edit-ring": "#79740e",
+                "edit-selection": "#dad89e",
+                "heat-hue": "#98971a",
+                "control-on": "#615d00",
+                "switch-on": "#75720d",
+                "send": "#6d6801"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#b8bb26",
+                "link": "#b8bb26",
+                "link-hover": "#cfd24e",
+                "info-tint": "#3a382e",
+                "info-tint-hover": "#444235",
+                "focus": "rgb(184 187 38 / 60%)",
+                "edit-ring": "#b8bb26",
+                "edit-selection": "#5a5b32",
+                "heat-hue": "#b8bb26",
+                "control-on": "#a8ab22",
+                "switch-on": "#94971c",
+                "send": "#8e931b"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
   "light": {
     "code": "gruvbox-light-medium",
     "colors": {
@@ -137,6 +444,9 @@
       "primary-ring": "#cfbf97",
       "primary-highlight": "rgb(255 255 255 / 70%)",
       "primary-foreground": "#32302f",
+      "control-on": "#83a598",
+      "switch-on": "#6d998d",
+      "send": "#54998a",
       "scrollbar-thumb": "rgb(235 219 178 / 23.5%)",
       "scrim": "rgb(29 32 33 / 10%)",
       "viewer-scrim": "rgb(29 32 33 / 92%)",

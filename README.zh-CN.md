@@ -42,17 +42,17 @@
 
 ## 内置与社区主题
 
-| 主题                                   | 变体            | 作者                                                             | 许可证 |
-| :------------------------------------- | :-------------- | :--------------------------------------------------------------- | :----- |
-| [Catppuccin](themes/catppuccin.json)   | Latte 与 Mocha  | [Catppuccin](https://github.com/catppuccin/catppuccin)           | MIT    |
-| [Gruvbox](themes/gruvbox.json)         | 浅色与深色      | [Pavel Pertsev](https://github.com/morhetz/gruvbox)              | MIT    |
-| [Nord](themes/nord.json)               | 浅色与深色      | [Arctic Ice Studio](https://github.com/nordtheme/nord)           | MIT    |
-| [Paper](themes/paper.json)             | 浅色与深色      | [Kettu](https://github.com/KettuAI/Kettu)                        | MIT    |
-| [Rosé Pine](themes/rose-pine.json)     | Dawn 与 Main    | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)        | MIT    |
-| [Solarized](themes/solarized.json)     | 浅色与深色      | [Ethan Schoonover](https://github.com/altercation/solarized)     | MIT    |
-| [Tokyo Night](themes/tokyo-night.json) | Light 与 Night  | [enkia](https://github.com/tokyo-night/tokyo-night-vscode-theme) | MIT    |
+| 主题                                   | 变体            | 可配置项                                                | 作者                                                             | 许可证 |
+| :------------------------------------- | :-------------- | :------------------------------------------------------ | :--------------------------------------------------------------- | :----- |
+| [Catppuccin](themes/catppuccin.json)   | Latte 与 Mocha  | 深色风味（Mocha / Macchiato / Frappé）、强调色          | [Catppuccin](https://github.com/catppuccin/catppuccin)           | MIT    |
+| [Gruvbox](themes/gruvbox.json)         | 浅色与深色      | 背景对比度（柔和 / 标准 / 高对比）、强调色              | [Pavel Pertsev](https://github.com/morhetz/gruvbox)              | MIT    |
+| [Nord](themes/nord.json)               | 浅色与深色      | 强调色（冰霜 / 冰川 / 极光 / 琥珀）、更深的极夜背景     | [Arctic Ice Studio](https://github.com/nordtheme/nord)           | MIT    |
+| [Paper](themes/paper.json)             | 浅色与深色      | 纸面色调、墨水强调色、舒展阅读行距                      | [Kettu](https://github.com/KettuAI/Kettu)                        | MIT    |
+| [Rosé Pine](themes/rose-pine.json)     | Dawn 与 Main    | 深色变体（Main / Moon）、强调色                         | [Rosé Pine](https://github.com/rose-pine/rose-pine-theme)        | MIT    |
+| [Solarized](themes/solarized.json)     | 浅色与深色      | 增强正文对比度、强调色                                  | [Ethan Schoonover](https://github.com/altercation/solarized)     | MIT    |
+| [Tokyo Night](themes/tokyo-night.json) | Light 与 Night  | 深色变体（Night / Storm）、霓虹强调色                   | [enkia](https://github.com/tokyo-night/tokyo-night-vscode-theme) | MIT    |
 
-Paper 是 Kettu 经典的暖纸色调主题（正文与标题采用 Source Serif 4，界面采用 Inter）；其余主题均忠实保留原色板配色，并对对比度低于 4.5:1 的文字色做同色相明暗微调以确保清晰可读（Solarized 保留原始正文色调，因此 Kettu 会在卡片上标注对比度提示）。
+Paper 是 Kettu 经典的暖纸色调主题（正文与标题采用 Source Serif 4，界面采用 Inter）；其余主题均忠实保留原色板配色，并对对比度低于 4.5:1 的文字色做同色相明暗微调以确保清晰可读（Solarized 默认保留原始正文色调，因此 Kettu 会在卡片上标注对比度提示，同时提供 **增强正文对比度** 开关以便一键达到 WCAG AA 标准）。
 
 <a id="投稿新主题"></a>
 
@@ -70,12 +70,22 @@ Paper 是 Kettu 经典的暖纸色调主题（正文与标题采用 Source Serif
 
 ```json
 {
-  "kettuTheme": 1,
+  "kettuTheme": 2,
   "name": "Nord",
   "author": "Arctic Ice Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "source": "https://github.com/nordtheme/nord",
+  "description": "Arctic, north-bluish color palette with Snow Storm light and Polar Night dark.",
+  "options": [
+    {
+      "id": "deep-night",
+      "type": "toggle",
+      "label": { "en": "Deep Polar Night", "zh-CN": "更深的极夜背景" },
+      "default": false,
+      "whenTrue": { "dark": { "colors": { "bg-app": "#242933" } } }
+    }
+  ],
   "light": {
     "code": "github-light-default",
     "colors": { "bg-app": "#eceff4" }
@@ -84,8 +94,10 @@ Paper 是 Kettu 经典的暖纸色调主题（正文与标题采用 Source Serif
 }
 ```
 
+- 支持 `kettuTheme: 1`（基础配色与字体）与 `kettuTheme: 2`（新增可选的 `description`、数值 `tokens` 以及声明式 `options`）。
+- `options`（每个主题最多 8 项）支持 `choice`（可附色点 `swatch`）、`toggle` 与 `range` 三类控件，Kettu 会在 **Marketplace › 已安装 › 主题** 的主题主页中自动渲染。
 - 某个变体省略的颜色变量会自动回退到 Kettu 默认值。
-- `fonts`（浅深色共用）可为 `ui`、`prose`（回复正文与标题）与 `code` 指定字体：`system`、`inter`、`source-serif-4` 或 `jetbrains-mono`（`code` 仅支持 `system` 或 `jetbrains-mono`）。
+- `fonts`（浅深色共用）可为 `ui`、`prose`、`heading`（format 2）与 `code` 指定字体：`system`、`inter`、`source-serif-4` 或 `jetbrains-mono`（`code` 仅支持 `system` 或 `jetbrains-mono`）。
 - 颜色仅支持十六进制、`rgb()`、`hsl()`、`oklch()`、`oklab()` 或 `transparent`（不支持 `var()` 或颜色关键字）。
 - 单个文件大小上限为 256 KB。
 
