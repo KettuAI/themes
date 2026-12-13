@@ -1,10 +1,203 @@
 {
-  "kettuTheme": 1,
+  "kettuTheme": 2,
   "name": "Nord",
   "author": "Arctic Ice Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "source": "https://github.com/nordtheme/nord",
+  "description": "Arctic, north-bluish color palette with Snow Storm light and Polar Night dark.",
+  "options": [
+    {
+      "id": "accent",
+      "type": "choice",
+      "label": {
+        "en": "Accent color",
+        "zh-CN": "强调色"
+      },
+      "description": {
+        "en": "Choose a Nord Frost or Aurora hue for links, focus rings, and active controls.",
+        "zh-CN": "选择极光或冰霜色系作为链接、聚焦边框和激活控件的强调色。"
+      },
+      "default": "frost",
+      "choices": [
+        {
+          "value": "frost",
+          "label": {
+            "en": "Frost",
+            "zh-CN": "冰霜蓝"
+          },
+          "swatch": {
+            "light": "#42638c",
+            "dark": "#88c0d0"
+          }
+        },
+        {
+          "value": "glacier",
+          "label": {
+            "en": "Glacier",
+            "zh-CN": "冰川青"
+          },
+          "swatch": {
+            "light": "#2c6b6b",
+            "dark": "#8fbcbb"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#2c6b6b",
+                "link": "#2c6b6b",
+                "link-hover": "#215555",
+                "info-tint": "#e3ecee",
+                "info-tint-hover": "#dae6e8",
+                "focus": "rgb(69 111 111 / 65%)",
+                "edit-ring": "#3d7a7a",
+                "edit-selection": "#b6d2d2",
+                "heat-hue": "#456f6f",
+                "control-on": "#2c6b6b",
+                "switch-on": "#3d8282",
+                "send": "#2c6b6b"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#96c5c4",
+                "link": "#96c5c4",
+                "link-hover": "#b0d6d5",
+                "info-tint": "#36404b",
+                "info-tint-hover": "#3c4854",
+                "focus": "rgb(143 188 187 / 60%)",
+                "edit-ring": "#8fbcbb",
+                "edit-selection": "#516e74",
+                "heat-hue": "#8fbcbb",
+                "control-on": "#7baaa9",
+                "switch-on": "#5d9493",
+                "send": "#539797"
+              }
+            }
+          }
+        },
+        {
+          "value": "aurora",
+          "label": {
+            "en": "Aurora",
+            "zh-CN": "极光紫"
+          },
+          "swatch": {
+            "light": "#6f4d69",
+            "dark": "#d8b1d1"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#6f4d69",
+                "link": "#6f4d69",
+                "link-hover": "#593b54",
+                "info-tint": "#eae7ef",
+                "info-tint-hover": "#e3dfea",
+                "focus": "rgb(180 142 173 / 75%)",
+                "edit-ring": "#8b6384",
+                "edit-selection": "#d5c2d2",
+                "heat-hue": "#8b6384",
+                "control-on": "#6f4d69",
+                "switch-on": "#8c6585",
+                "send": "#6f4d69"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#d8b1d1",
+                "link": "#d8b1d1",
+                "link-hover": "#e6c9e1",
+                "info-tint": "#3e3e4f",
+                "info-tint-hover": "#48475c",
+                "focus": "rgb(216 177 209 / 60%)",
+                "edit-ring": "#d8b1d1",
+                "edit-selection": "#685870",
+                "heat-hue": "#b48ead",
+                "control-on": "#c299bb",
+                "switch-on": "#af7da8",
+                "send": "#af7da8"
+              }
+            }
+          }
+        },
+        {
+          "value": "amber",
+          "label": {
+            "en": "Amber",
+            "zh-CN": "暖琥珀"
+          },
+          "swatch": {
+            "light": "#9a5641",
+            "dark": "#de947c"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#8f4e3a",
+                "link": "#8f4e3a",
+                "link-hover": "#753d2c",
+                "info-tint": "#eee9ea",
+                "info-tint-hover": "#e8e0e1",
+                "focus": "rgb(208 135 112 / 75%)",
+                "edit-ring": "#b36750",
+                "edit-selection": "#e2c3b9",
+                "heat-hue": "#d08770",
+                "control-on": "#9a5641",
+                "switch-on": "#b86b53",
+                "send": "#9a5641"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#eda892",
+                "link": "#eda892",
+                "link-hover": "#f5bfa9",
+                "info-tint": "#3c3944",
+                "info-tint-hover": "#44404c",
+                "focus": "rgb(222 148 124 / 60%)",
+                "edit-ring": "#de947c",
+                "edit-selection": "#6e5656",
+                "heat-hue": "#d08770",
+                "control-on": "#de947c",
+                "switch-on": "#ce7559",
+                "send": "#ce7559"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deep-night",
+      "type": "toggle",
+      "label": {
+        "en": "Deep Polar Night",
+        "zh-CN": "更深的极夜背景"
+      },
+      "description": {
+        "en": "Darken Polar Night surfaces for stronger contrast in dim rooms.",
+        "zh-CN": "加深深色模式下的背景层级，提升暗光环境阅读对比度。"
+      },
+      "default": false,
+      "whenTrue": {
+        "dark": {
+          "colors": {
+            "bg-app": "#242933",
+            "bg-sidebar": "#1e222b",
+            "bg-surface": "#2b303c",
+            "bg-subtle": "#323846",
+            "bg-code-inline": "#323846",
+            "bg-code-block": "#272c37",
+            "bg-hover": "#323846",
+            "bg-selected": "#3b4252",
+            "queue-back": "#242933",
+            "terminal-background": "#1e222b"
+          }
+        }
+      }
+    }
+  ],
   "light": {
     "code": "github-light-default",
     "colors": {
@@ -137,6 +330,9 @@
       "primary-ring": "#d0d2d7",
       "primary-highlight": "rgb(255 255 255 / 70%)",
       "primary-foreground": "#2e3440",
+      "control-on": "#88c0d0",
+      "switch-on": "#6da8c4",
+      "send": "#5494b9",
       "scrollbar-thumb": "rgb(236 239 244 / 22%)",
       "scrim": "rgb(46 52 64 / 10%)",
       "viewer-scrim": "rgb(46 52 64 / 92%)",

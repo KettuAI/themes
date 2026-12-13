@@ -1,10 +1,239 @@
 {
-  "kettuTheme": 1,
+  "kettuTheme": 2,
   "name": "Tokyo Night",
   "author": "enkia",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "source": "https://github.com/tokyo-night/tokyo-night-vscode-theme",
+  "description": "Clean Tokyo downtown nightscape palette with Day for light and Night or Storm for dark.",
+  "options": [
+    {
+      "id": "dark-variant",
+      "type": "choice",
+      "label": {
+        "en": "Dark variant",
+        "zh-CN": "深色变体"
+      },
+      "description": {
+        "en": "Switch between Tokyo Night’s deep Night canvas and lighter Storm surfaces.",
+        "zh-CN": "在深色模式下切换深邃的 Night 与偏浅的 Storm 面板。"
+      },
+      "default": "night",
+      "choices": [
+        {
+          "value": "night",
+          "label": {
+            "en": "Night",
+            "zh-CN": "Night 深夜"
+          },
+          "swatch": {
+            "light": "#e6e7ed",
+            "dark": "#1a1b26"
+          }
+        },
+        {
+          "value": "storm",
+          "label": {
+            "en": "Storm",
+            "zh-CN": "Storm 风暴"
+          },
+          "swatch": {
+            "light": "#e6e7ed",
+            "dark": "#24283b"
+          },
+          "patch": {
+            "dark": {
+              "colors": {
+                "bg-app": "#24283b",
+                "bg-sidebar": "#1f2335",
+                "bg-surface": "#292e42",
+                "bg-subtle": "#323852",
+                "bg-code-inline": "#323852",
+                "bg-code-block": "#1f2335",
+                "bg-hover": "#323852",
+                "bg-selected": "#3d4462",
+                "queue-back": "#24283b",
+                "text-placeholder": "#9ca3c2",
+                "danger": "#fa899f",
+                "merged": "#cbaefd",
+                "info": "#8eb2fa",
+                "link": "#8eb2fa",
+                "danger-tint": "#332e44",
+                "danger-border": "#5e3e54",
+                "success-tint": "#2f3644",
+                "info-tint": "#2b3248",
+                "warning-tint": "#353442",
+                "info-tint-hover": "#313a54",
+                "primary-foreground": "#1f2335",
+                "terminal-background": "#1f2335"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "accent",
+      "type": "choice",
+      "label": {
+        "en": "Neon accent",
+        "zh-CN": "霓虹强调色"
+      },
+      "description": {
+        "en": "Choose a Tokyo Night neon hue for links, focus rings, and active controls.",
+        "zh-CN": "为链接、聚焦边框和激活控件切换 Tokyo Night 霓虹强调色。"
+      },
+      "default": "blue",
+      "choices": [
+        {
+          "value": "blue",
+          "label": {
+            "en": "Blue",
+            "zh-CN": "霓虹蓝"
+          },
+          "swatch": {
+            "light": "#2959aa",
+            "dark": "#7aa2f7"
+          }
+        },
+        {
+          "value": "purple",
+          "label": {
+            "en": "Purple",
+            "zh-CN": "霓虹紫"
+          },
+          "swatch": {
+            "light": "#5a3e8e",
+            "dark": "#bb9af7"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#5a3e8e",
+                "link": "#5a3e8e",
+                "link-hover": "#462e73",
+                "info-tint": "#e1dce9",
+                "info-tint-hover": "#dad3e6",
+                "focus": "rgb(123 67 186 / 60%)",
+                "edit-ring": "#6e46a3",
+                "edit-selection": "#cbbde0",
+                "heat-hue": "#5a3e8e",
+                "control-on": "#5a3e8e",
+                "switch-on": "#7250b0",
+                "send": "#5a3e8e"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#bb9af7",
+                "link": "#bb9af7",
+                "link-hover": "#d1b8fb",
+                "info-tint": "#2c293e",
+                "info-tint-hover": "#35314c",
+                "focus": "rgb(187 154 247 / 60%)",
+                "edit-ring": "#bb9af7",
+                "edit-selection": "#524675",
+                "heat-hue": "#bb9af7",
+                "control-on": "#aa85f2",
+                "switch-on": "#9d76f2",
+                "send": "#9d76f2"
+              }
+            }
+          }
+        },
+        {
+          "value": "cyan",
+          "label": {
+            "en": "Cyan",
+            "zh-CN": "电光青"
+          },
+          "swatch": {
+            "light": "#006c86",
+            "dark": "#7dcfff"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#00647d",
+                "link": "#00647d",
+                "link-hover": "#004e61",
+                "info-tint": "#dae0e7",
+                "info-tint-hover": "#d2dbe4",
+                "focus": "rgb(0 108 134 / 60%)",
+                "edit-ring": "#006c86",
+                "edit-selection": "#a8cbd6",
+                "heat-hue": "#006c86",
+                "control-on": "#006c86",
+                "switch-on": "#0082a1",
+                "send": "#006c86"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#7dcfff",
+                "link": "#7dcfff",
+                "link-hover": "#a6e0ff",
+                "info-tint": "#242e3e",
+                "info-tint-hover": "#2b384c",
+                "focus": "rgb(125 207 255 / 60%)",
+                "edit-ring": "#7dcfff",
+                "edit-selection": "#3a5c78",
+                "heat-hue": "#7dcfff",
+                "control-on": "#5ebdf5",
+                "switch-on": "#3ba6e6",
+                "send": "#3595c7"
+              }
+            }
+          }
+        },
+        {
+          "value": "amber",
+          "label": {
+            "en": "Amber",
+            "zh-CN": "霓虹橙"
+          },
+          "swatch": {
+            "light": "#914b22",
+            "dark": "#ff9e64"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "info": "#8a461e",
+                "link": "#8a461e",
+                "link-hover": "#6e3615",
+                "info-tint": "#e5dedc",
+                "info-tint-hover": "#dfd5d2",
+                "focus": "rgb(150 80 39 / 60%)",
+                "edit-ring": "#965027",
+                "edit-selection": "#d9beae",
+                "heat-hue": "#965027",
+                "control-on": "#914b22",
+                "switch-on": "#b05c2a",
+                "send": "#914b22"
+              }
+            },
+            "dark": {
+              "colors": {
+                "info": "#ff9e64",
+                "link": "#ff9e64",
+                "link-hover": "#ffba8f",
+                "info-tint": "#332b34",
+                "info-tint-hover": "#3e333e",
+                "focus": "rgb(255 158 100 / 60%)",
+                "edit-ring": "#ff9e64",
+                "edit-selection": "#6e4b3c",
+                "heat-hue": "#ff9e64",
+                "control-on": "#f28c50",
+                "switch-on": "#de7537",
+                "send": "#d37339"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
   "light": {
     "code": "github-light-default",
     "colors": {
@@ -137,6 +366,9 @@
       "primary-ring": "#acb0d0",
       "primary-highlight": "rgb(255 255 255 / 70%)",
       "primary-foreground": "#202330",
+      "control-on": "#7aa2f7",
+      "switch-on": "#5d89f2",
+      "send": "#5d89f2",
       "scrollbar-thumb": "rgb(192 202 245 / 26%)",
       "scrim": "rgb(16 16 20 / 10%)",
       "viewer-scrim": "rgb(16 16 20 / 92%)",
